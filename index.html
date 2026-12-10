@@ -13,5 +13,16 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f5f4ef
 <body>
 <!-- 액자 페이지: 자료 · 코드는 여기 없고, 안쪽 웹앱(비밀번호로 들어감)을 그대로 보여 주기만 한다 -->
 <iframe src="https://script.google.com/macros/s/AKfycbwQlZQ0iU7_SMlUxkpU0AWcimW9d9ObLXzh5xGczSdmp64RuAXvrq4pUB1U_U7pSIqE/exec" allow="clipboard-write" title="IMMANUEL BOOK"></iframe>
+<script>
+/* 로그인 유지: 안쪽 웹앱의 로그인 표 사본만 맡아 둔다 (자료 · 비밀번호는 없음). 구글 웹앱 화면에서 온 것만 받고, 답은 물어본 화면에만 */
+window.addEventListener('message', function (e) {
+  var d = e.data || {}; if (!d.jb || !/\.googleusercontent\.com$/.test(e.origin)) return;
+  try {
+    if (d.jb === 'tokSet' && typeof d.t === 'string' && /^[0-9a-f\-]{32,100}$/.test(d.t)) { localStorage.setItem('jb_token_keep', d.t); if (typeof d.id === 'string' && /^K00[1-5]$/.test(d.id)) localStorage.setItem('jb_id_keep', d.id); }
+    else if (d.jb === 'tokDel') localStorage.removeItem('jb_token_keep');
+    else if (d.jb === 'tokGet') e.source.postMessage({ jb: 'tok', t: localStorage.getItem('jb_token_keep') || '', id: localStorage.getItem('jb_id_keep') || '' }, e.origin);
+  } catch (x) {}
+});
+</script>
 </body>
 </html>
